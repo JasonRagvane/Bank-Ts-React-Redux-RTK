@@ -1,10 +1,12 @@
-import "./App.css";
+import Balance from "./components/Balance";
+import Operation from "./components/Operation";
 
 function App() {
   return (
-    <>
-      <h1>Bank TS RTK</h1>
-    </>
+    <div className="">
+      <Balance />
+      <Operation />
+    </div>
   );
 }
 
