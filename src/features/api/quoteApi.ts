@@ -1,13 +1,21 @@
-import { putQuote } from "../quote/quoteSlice";
-import type { AppDispatch } from "../../app/store";
+// import { putQuote } from "../quote/quoteSlice";
+// import type { AppDispatch } from "../../app/store";
 
-export const fetchQuote = () => (dispatch: AppDispatch) => {
-  dispatch(putQuote("Loading..."));
-  fetch("https://api.gameofthronesquotes.xyz/v1/random")
-    .then((response) => response.json())
-    .then((data) => dispatch(putQuote(data.sentence)))
-    .catch((error) => {
-      console.error("Error fetching quote:", error);
-      dispatch(putQuote("Error fetching quote"));
-    });
-};
+// export const fetchQuote = () => (dispatch: AppDispatch) => {
+//   dispatch(putQuote("Loading..."));
+//   fetch("https://api.gameofthronesquotes.xyz/v1/random")
+//     .then((response) => response.json())
+//     .then((data) => dispatch(putQuote(data.sentence)))
+//     .catch((error) => {
+//       console.error("Error fetching quote:", error);
+//       dispatch(putQuote("Error fetching quote"));
+//     });
+// };
+
+import { createAsyncThunk } from "@reduxjs/toolkit";
+
+export const fetchQuote = createAsyncThunk("quote/fetch", async () => {
+  const response = await fetch("https://api.gameofthronesquotes.xyz/v1/random");
+  const data = await response.json();
+  return data.sentence;
+});

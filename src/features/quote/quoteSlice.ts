@@ -1,13 +1,16 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { fetchQuote } from "../api/quoteApi";
 
 const quoteSlice = createSlice({
   name: "quote",
   initialState: "Winter is coming...",
-  reducers: {
-    putQuote: (_: string, action) => action.payload,
+  reducers: {},
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchQuote.pending, () => "Loading...")
+      .addCase(fetchQuote.fulfilled, (_, action) => action.payload)
+      .addCase(fetchQuote.rejected, () => "Error fetching quote");
   },
 });
 
-// type: 'quote/putQuote'
-export const { putQuote } = quoteSlice.actions;
 export default quoteSlice.reducer;
